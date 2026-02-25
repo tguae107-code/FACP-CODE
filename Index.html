@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FACP Building Lookup</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            text-align: center;
+            padding: 40px;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h2>FACP Building Code Lookup 2025</h2>
+
+<input type="text" id="codeInput" placeholder="Enter Building Code (e.g. 5661)">
+<button onclick="searchBuilding()">Search</button>
+
+<div id="output" class="result" style="display:none;"></div>
+
+<script>
+
+const buildingData = [
+    {code: "5661", location: "SKY QUARTRER A", name: "MS01", facp: "MS01- BUILDING #1-SKY QUARTRER A"},
+    {code: "5601", location: "AL KARAMA QUARTER A", name: "MA01", facp: "MA01- BUILDING #2-AL KARAMA QUARTER A"},
+    {code: "5651", location: "SKY QUARTRER A", name: "MR01", facp: "MR01- BUILDING #3-SKY QUARTRER A"},
+    {code: "5602", location: "AL KARAMA QUARTER A", name: "MA02", facp: "MA02- BUILDING #4-AL KARAMA QUARTER A"},
+    {code: "5603", location: "SKY QUARTRER A", name: "MA03", facp: "MA03- BUILDING #5-SKY QUARTRER A"},
+    {code: "5604", location: "AL KARAMA QUARTER A", name: "MA04", facp: "MA04- BUILDING #6-AL KARAMA QUARTER A"},
+    {code: "5662", location: "SKY QUARTRER A", name: "MS02", facp: "MS02- BUILDING #7-SKY QUARTRER A"},
+    {code: "5663", location: "AL KARAMA QUARTER A", name: "MS03", facp: "MS03- BUILDING #8-AL KARAMA QUARTER A"},
+    {code: "5605", location: "SKY QUARTRER A", name: "MA05", facp: "MA05- BUILDING #9-SKY QUARTRER A"},
+    {code: "5606", location: "SKY QUARTRER A", name: "MA06", facp: "MA06- BUILDING #11-SKY QUARTRER A"},
+    {code: "5686", location: "AL KARAMA QUARTER B", name: "MM01", facp: "MM01- BUILDING #12-AL KARAMA QUARTER B"},
+    {code: "5607", location: "SKY QUARTRER A", name: "MA07", facp: "MA07- BUILDING #13-SKY QUARTRER A"},
+    {code: "5653", location: "AL KARAMA QUARTER B", name: "MR03", facp: "MR03- BUILDING #14-AL KARAMA QUARTER B"}
+];
+
+function searchBuilding() {
+    const inputCode = document.getElementById("codeInput").value.trim();
+    const resultDiv = document.getElementById("output");
+
+    const result = buildingData.find(item => item.code === inputCode);
+
+    if(result) {
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+            <h3>Building Found</h3>
+            <p><strong>Building Code:</strong> ${result.code}</p>
+            <p><strong>Location:</strong> ${result.location}</p>
+            <p><strong>Building Name:</strong> ${result.name}</p>
+            <p><strong>FACP Code:</strong> ${result.facp}</p>
+        `;
+    } else {
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = "<h3 style='color:red;'>No Record Found</h3>";
+    }
+}
+
+</script>
+
+</body>
+</html>
